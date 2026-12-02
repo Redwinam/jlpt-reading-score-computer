@@ -3,6 +3,61 @@ const assert = require('node:assert/strict');
 const groups = require('../config.js');
 const { count, scoreGroup, scoreTotal } = require('../scoring.js');
 const state = require('../state.js');
+const fs = require('node:fs');
+const path = require('node:path');
+
+test('默认题量下所有答对组合及单题增量满足单调性', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const values = Object.fromEntries(groups.map(group => {
+    const tag = html.match(new RegExp(`<input[^>]*id="total${group.id}"[^>]*>`))[0];
+    return [group.id, { total: Number(tag.match(/value="([^"]+)"/)[1]), correct: 0 }];
+  }));
+  assert.deepEqual(scoreTotal(groups, values), { score: 0, maxScore: 60, percentage: 0 });
+  function enumerate(index) {
+    if (index < groups.length) {
+      const value = values[groups[index].id];
+      for (let correct = 0; correct <= value.total; correct++) {
+        value.correct = correct;
+        enumerate(index + 1);
+      }
+      return;
+    }
+    const before = scoreTotal(groups, values);
+    assert.equal(before.maxScore, 60);
+    for (const group of groups) {
+      const value = values[group.id];
+      if (value.correct === value.total) continue;
+      value.correct++;
+      const after = scoreTotal(groups, values);
+      assert.ok(after.score >= before.score);
+      assert.equal(after.score - before.score, group.pointsPerQuestion);
+      assert.ok(after.percentage >= before.percentage);
+      value.correct--;
+    }
+  }
+  enumerate(0);
+  for (const group of groups) values[group.id].correct = values[group.id].total;
+  assert.deepEqual(scoreTotal(groups, values), { score: 60, maxScore: 60, percentage: 100 });
+  for (const group of groups) {
+    values[group.id].correct = 0;
+    assert.equal(scoreTotal(groups, values).score, 60 - values[group.id].total * group.pointsPerQuestion);
+    values[group.id].correct = values[group.id].total;
+  }
+});
+
+test('所有允许的题量中，每题型从零分开始逐题递增', () => {
+  for (const group of groups) {
+    for (let total = 0; total <= group.maxQuestions; total++) {
+      assert.equal(scoreGroup(group, total, 0).score, 0);
+      for (let correct = 0; correct < total; correct++) {
+        const before = scoreGroup(group, total, correct);
+        const after = scoreGroup(group, total, correct + 1);
+        assert.equal(after.score - before.score, group.pointsPerQuestion);
+        assert.ok(after.percentage >= before.percentage);
+      }
+    }
+  }
+});
 
 test('各题型的零分、满分和超限分数', () => {
   for (const group of groups) {

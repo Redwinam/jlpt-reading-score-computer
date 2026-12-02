@@ -1,0 +1,175 @@
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.points-badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.total-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.total-label {
+    font-size: 0.9rem;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+/* 通用输入数字控件样式 */
+.number-control {
+    display: flex;
+    align-items: center;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    height: var(--input-height);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+}
+
+.number-control input[type="number"] {
+    width: 45px;
+    height: var(--input-height);
+    padding: 0 2px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    margin: 0;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.number-control input[type="number"]:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: var(--border-color);
+}
+
+.number-control .decrement-btn,
+.number-control .increment-btn {
+    width: 32px;
+    height: var(--input-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8f9fa;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.8rem;
+    color: var(--dark-color);
+}
+
+.number-control .decrement-btn:hover,
+.number-control .increment-btn:hover {
+    background-color: #e9ecef;
+}
+
+.number-control .decrement-btn:active,
+.number-control .increment-btn:active {
+    background-color: #dde2e6;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+/* 计时器样式 */
+.timer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #e9ecef;
+}
+
+.timer-display {
+    display: flex;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    color: var(--timer-color);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.timer-display i {
+    margin-right: 8px;
+    font-size: 0.9rem;
+}
+
+.timer-display.active {
+    color: var(--timer-active-color);
+}
+
+.timer-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.timer-btn, .timer-reset-btn {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--timer-color);
+}
+
+.timer-btn:hover, .timer-reset-btn:hover {
+    background-color: #e9ecef;
+}
+
+.timer-btn:active, .timer-reset-btn:active {
+    background-color: #dde2e6;
+}
+
+.timer-btn.active {
+    background-color: var(--timer-active-color);
+    color: white;
+}
+
+.timer-btn.active:hover {
+    background-color: #3a56da;
+}
+
+.timer-reset-btn {
+    color: #6c757d;
+}
+
+.timer-reset-btn:hover {
+    color: var(--warning-color);
+}
+
+@keyframes reset-pulse {
+    0% {
+        color: var(--timer-color);
+    }
+    50% {
+        color: var(--warning-color);
+    }
+    100% {
+        color: var(--timer-color);
+    }
+}
+
+.reset-animation {
+    animation: reset-pulse 0.5s ease;
+}

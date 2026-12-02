@@ -1,333 +1,168 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>N1 阅读分数计算器</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-  </head>
-  <body>
-    <div class="container">
-      <header>
-        <h1>日语 N1 阅读分数计算器</h1>
-        <div class="header-right">
-          <div class="total-time">
-            <i class="fas fa-stopwatch"></i>
-            <span id="totalTime">00:00</span>
-            <button id="resetTotalTime" title="重置所有计时器" class="total-time-reset">
-              <i class="fas fa-undo"></i>
-            </button>
-          </div>
-          <div class="total-score"><span id="score">0</span> / <span id="totalPossibleScore">0</span></div>
-        </div>
+<!DOCTYPE html> <html lang="zh-CN">
+  <head>     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />     <title>N1 阅读分数计算器</title>
+    <link rel="stylesheet" href="style.css" />     <link rel="stylesheet" href="style-2.css" />
+    <link rel="stylesheet" href="style-3.css" />     <link rel="stylesheet" href="style-4.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />   </head>
+  <body>     <div class="container">
+      <header>         <h1>日语 N1 阅读分数计算器</h1>
+        <div class="header-right">           <div class="total-time">
+            <i class="fas fa-stopwatch"></i>             <span id="totalTime">00:00</span>
+            <button id="resetTotalTime" title="重置所有计时器" class="total-time-reset">               <i class="fas fa-undo"></i>
+            </button>           </div>
+          <div class="total-score"><span id="score">0</span> / <span id="totalPossibleScore">0</span></div>         </div>
       </header>
-
-      <div class="cards-container">
-        <div class="question-card" id="group8">
-          <div class="card-header">
-            <h2>問題8</h2>
-            <div class="header-controls">
-              <div class="total-input">
-                <span class="total-label">题数：</span>
-                <div class="number-control">
-                  <input type="number" id="total8" value="4" min="0" max="15" />
-                </div>
-              </div>
-              <span class="points-badge">2分/题</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="timer-container">
-              <div class="timer-display">
-                <i class="fas fa-clock"></i>
-                <span class="timer" data-group="8">00:00</span>
-              </div>
-              <div class="timer-controls">
-                <button class="timer-btn" data-group="8">
-                  <i class="fas fa-play"></i>
-                </button>
-                <button class="timer-reset-btn" data-group="8" title="重置计时器">
-                  <i class="fas fa-undo"></i>
-                </button>
-              </div>
-            </div>
-            <div class="slider-group">
-              <label>答对题数: <span class="correct-display">4</span></label>
-              <div class="slider-container">
-                <input type="range" class="correct-slider" min="0" max="4" value="4" data-group="8" />
-                <div class="input-fallback">
-                  <button class="decrement-btn" data-for="correct8"><i class="fas fa-minus"></i></button>
-                  <input type="number" id="correct8" value="4" min="0" max="4" />
-                  <button class="increment-btn" data-for="correct8"><i class="fas fa-plus"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="score-indicator">
-              <div class="score-bar" style="width: 100%"></div>
-            </div>
-            <span class="group-score">8/8</span>
-          </div>
-        </div>
-
-        <div class="question-card" id="group9">
-          <div class="card-header">
-            <h2>問題9</h2>
-            <div class="header-controls">
-              <div class="total-input">
-                <span class="total-label">题数：</span>
-                <div class="number-control">
-                  <input type="number" id="total9" value="9" min="0" max="15" />
-                </div>
-                <span class="points-badge">2分/题</span>
-              </div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="timer-container">
-              <div class="timer-display">
-                <i class="fas fa-clock"></i>
-                <span class="timer" data-group="9">00:00</span>
-              </div>
-              <div class="timer-controls">
-                <button class="timer-btn" data-group="9">
-                  <i class="fas fa-play"></i>
-                </button>
-                <button class="timer-reset-btn" data-group="9" title="重置计时器">
-                  <i class="fas fa-undo"></i>
-                </button>
-              </div>
-            </div>
-            <div class="slider-group">
-              <label>答对题数: <span class="correct-display">9</span></label>
-              <div class="slider-container">
-                <input type="range" class="correct-slider" min="0" max="9" value="9" data-group="9" />
-                <div class="input-fallback">
-                  <button class="decrement-btn" data-for="correct9"><i class="fas fa-minus"></i></button>
-                  <input type="number" id="correct9" value="9" min="0" max="9" />
-                  <button class="increment-btn" data-for="correct9"><i class="fas fa-plus"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="score-indicator">
-              <div class="score-bar" style="width: 100%"></div>
-            </div>
-            <span class="group-score">18/18</span>
-          </div>
-        </div>
-
-        <div class="question-card" id="group10">
-          <div class="card-header">
-            <h2>問題10</h2>
-            <div class="header-controls">
-              <div class="total-input">
-                <span class="total-label">题数：</span>
-                <div class="number-control">
-                  <input type="number" id="total10" value="4" min="0" max="10" />
-                </div>
-                <span class="points-badge">3分/题</span>
-              </div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="timer-container">
-              <div class="timer-display">
-                <i class="fas fa-clock"></i>
-                <span class="timer" data-group="10">00:00</span>
-              </div>
-              <div class="timer-controls">
-                <button class="timer-btn" data-group="10">
-                  <i class="fas fa-play"></i>
-                </button>
-                <button class="timer-reset-btn" data-group="10" title="重置计时器">
-                  <i class="fas fa-undo"></i>
-                </button>
-              </div>
-            </div>
-            <div class="slider-group">
-              <label>答对题数: <span class="correct-display">4</span></label>
-              <div class="slider-container">
-                <input type="range" class="correct-slider" min="0" max="4" value="4" data-group="10" />
-                <div class="input-fallback">
-                  <button class="decrement-btn" data-for="correct10"><i class="fas fa-minus"></i></button>
-                  <input type="number" id="correct10" value="4" min="0" max="4" />
-                  <button class="increment-btn" data-for="correct10"><i class="fas fa-plus"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="score-indicator">
-              <div class="score-bar" style="width: 100%"></div>
-            </div>
-            <span class="group-score">12/12</span>
-          </div>
-        </div>
-
-        <div class="question-card" id="group11">
-          <div class="card-header">
-            <h2>問題11</h2>
-            <div class="header-controls">
-              <div class="total-input">
-                <span class="total-label">题数：</span>
-                <div class="number-control">
-                  <input type="number" id="total11" value="2" min="0" max="10" />
-                </div>
-                <span class="points-badge">3分/题</span>
-              </div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="timer-container">
-              <div class="timer-display">
-                <i class="fas fa-clock"></i>
-                <span class="timer" data-group="11">00:00</span>
-              </div>
-              <div class="timer-controls">
-                <button class="timer-btn" data-group="11">
-                  <i class="fas fa-play"></i>
-                </button>
-                <button class="timer-reset-btn" data-group="11" title="重置计时器">
-                  <i class="fas fa-undo"></i>
-                </button>
-              </div>
-            </div>
-            <div class="slider-group">
-              <label>答对题数: <span class="correct-display">2</span></label>
-              <div class="slider-container">
-                <input type="range" class="correct-slider" min="0" max="2" value="2" data-group="11" />
-                <div class="input-fallback">
-                  <button class="decrement-btn" data-for="correct11"><i class="fas fa-minus"></i></button>
-                  <input type="number" id="correct11" value="2" min="0" max="2" />
-                  <button class="increment-btn" data-for="correct11"><i class="fas fa-plus"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="score-indicator">
-              <div class="score-bar" style="width: 100%"></div>
-            </div>
-            <span class="group-score">6/6</span>
-          </div>
-        </div>
-
-        <div class="question-card" id="group12">
-          <div class="card-header">
-            <h2>問題12</h2>
-            <div class="header-controls">
-              <div class="total-input">
-                <span class="total-label">题数：</span>
-                <div class="number-control">
-                  <input type="number" id="total12" value="4" min="0" max="10" />
-                </div>
-                <span class="points-badge">3分/题</span>
-              </div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="timer-container">
-              <div class="timer-display">
-                <i class="fas fa-clock"></i>
-                <span class="timer" data-group="12">00:00</span>
-              </div>
-              <div class="timer-controls">
-                <button class="timer-btn" data-group="12">
-                  <i class="fas fa-play"></i>
-                </button>
-                <button class="timer-reset-btn" data-group="12" title="重置计时器">
-                  <i class="fas fa-undo"></i>
-                </button>
-              </div>
-            </div>
-            <div class="slider-group">
-              <label>答对题数: <span class="correct-display">4</span></label>
-              <div class="slider-container">
-                <input type="range" class="correct-slider" min="0" max="4" value="4" data-group="12" />
-                <div class="input-fallback">
-                  <button class="decrement-btn" data-for="correct12"><i class="fas fa-minus"></i></button>
-                  <input type="number" id="correct12" value="4" min="0" max="4" />
-                  <button class="increment-btn" data-for="correct12"><i class="fas fa-plus"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="score-indicator">
-              <div class="score-bar" style="width: 100%"></div>
-            </div>
-            <span class="group-score">12/12</span>
-          </div>
-        </div>
-
-        <div class="question-card" id="group13">
-          <div class="card-header">
-            <h2>問題13</h2>
-            <div class="header-controls">
-              <div class="total-input">
-                <span class="total-label">题数：</span>
-                <div class="number-control">
-                  <input type="number" id="total13" value="2" min="0" max="10" />
-                </div>
-                <span class="points-badge">2分/题</span>
-              </div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="timer-container">
-              <div class="timer-display">
-                <i class="fas fa-clock"></i>
-                <span class="timer" data-group="13">00:00</span>
-              </div>
-              <div class="timer-controls">
-                <button class="timer-btn" data-group="13">
-                  <i class="fas fa-play"></i>
-                </button>
-                <button class="timer-reset-btn" data-group="13" title="重置计时器">
-                  <i class="fas fa-undo"></i>
-                </button>
-              </div>
-            </div>
-            <div class="slider-group">
-              <label>答对题数: <span class="correct-display">2</span></label>
-              <div class="slider-container">
-                <input type="range" class="correct-slider" min="0" max="2" value="2" data-group="13" />
-                <div class="input-fallback">
-                  <button class="decrement-btn" data-for="correct13"><i class="fas fa-minus"></i></button>
-                  <input type="number" id="correct13" value="2" min="0" max="2" />
-                  <button class="increment-btn" data-for="correct13"><i class="fas fa-plus"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="score-indicator">
-              <div class="score-bar" style="width: 100%"></div>
-            </div>
-            <span class="group-score">4/4</span>
-          </div>
-        </div>
+      <div class="cards-container">         <div class="question-card" id="group8">
+          <div class="card-header">             <h2>問題8</h2>
+            <div class="header-controls">               <div class="total-input">
+                <span class="total-label">题数：</span>                 <div class="number-control">
+                  <input type="number" id="total8" value="4" min="0" max="15" />                 </div>
+              </div>               <span class="points-badge">2分/题</span>
+            </div>           </div>
+          <div class="card-body">             <div class="timer-container">
+              <div class="timer-display">                 <i class="fas fa-clock"></i>
+                <span class="timer" data-group="8">00:00</span>               </div>
+              <div class="timer-controls">                 <button class="timer-btn" data-group="8">
+                  <i class="fas fa-play"></i>                 </button>
+                <button class="timer-reset-btn" data-group="8" title="重置计时器">                   <i class="fas fa-undo"></i>
+                </button>               </div>
+            </div>             <div class="slider-group">
+              <label>答对题数: <span class="correct-display">4</span></label>               <div class="slider-container">
+                <input type="range" class="correct-slider" min="0" max="4" value="4" data-group="8" />                 <div class="input-fallback">
+                  <button class="decrement-btn" data-for="correct8"><i class="fas fa-minus"></i></button>                   <input type="number" id="correct8" value="4" min="0" max="4" />
+                  <button class="increment-btn" data-for="correct8"><i class="fas fa-plus"></i></button>                 </div>
+              </div>             </div>
+          </div>           <div class="card-footer">
+            <div class="score-indicator">               <div class="score-bar" style="width: 100%"></div>
+            </div>             <span class="group-score">8/8</span>
+          </div>         </div>
+         <div class="question-card" id="group9">
+          <div class="card-header">             <h2>問題9</h2>
+            <div class="header-controls">               <div class="total-input">
+                <span class="total-label">题数：</span>                 <div class="number-control">
+                  <input type="number" id="total9" value="9" min="0" max="15" />                 </div>
+                <span class="points-badge">2分/题</span>               </div>
+            </div>           </div>
+          <div class="card-body">             <div class="timer-container">
+              <div class="timer-display">                 <i class="fas fa-clock"></i>
+                <span class="timer" data-group="9">00:00</span>               </div>
+              <div class="timer-controls">                 <button class="timer-btn" data-group="9">
+                  <i class="fas fa-play"></i>                 </button>
+                <button class="timer-reset-btn" data-group="9" title="重置计时器">                   <i class="fas fa-undo"></i>
+                </button>               </div>
+            </div>             <div class="slider-group">
+              <label>答对题数: <span class="correct-display">9</span></label>               <div class="slider-container">
+                <input type="range" class="correct-slider" min="0" max="9" value="9" data-group="9" />                 <div class="input-fallback">
+                  <button class="decrement-btn" data-for="correct9"><i class="fas fa-minus"></i></button>                   <input type="number" id="correct9" value="9" min="0" max="9" />
+                  <button class="increment-btn" data-for="correct9"><i class="fas fa-plus"></i></button>                 </div>
+              </div>             </div>
+          </div>           <div class="card-footer">
+            <div class="score-indicator">               <div class="score-bar" style="width: 100%"></div>
+            </div>             <span class="group-score">18/18</span>
+          </div>         </div>
+         <div class="question-card" id="group10">
+          <div class="card-header">             <h2>問題10</h2>
+            <div class="header-controls">               <div class="total-input">
+                <span class="total-label">题数：</span>                 <div class="number-control">
+                  <input type="number" id="total10" value="4" min="0" max="10" />                 </div>
+                <span class="points-badge">3分/题</span>               </div>
+            </div>           </div>
+          <div class="card-body">             <div class="timer-container">
+              <div class="timer-display">                 <i class="fas fa-clock"></i>
+                <span class="timer" data-group="10">00:00</span>               </div>
+              <div class="timer-controls">                 <button class="timer-btn" data-group="10">
+                  <i class="fas fa-play"></i>                 </button>
+                <button class="timer-reset-btn" data-group="10" title="重置计时器">                   <i class="fas fa-undo"></i>
+                </button>               </div>
+            </div>             <div class="slider-group">
+              <label>答对题数: <span class="correct-display">4</span></label>               <div class="slider-container">
+                <input type="range" class="correct-slider" min="0" max="4" value="4" data-group="10" />                 <div class="input-fallback">
+                  <button class="decrement-btn" data-for="correct10"><i class="fas fa-minus"></i></button>                   <input type="number" id="correct10" value="4" min="0" max="4" />
+                  <button class="increment-btn" data-for="correct10"><i class="fas fa-plus"></i></button>                 </div>
+              </div>             </div>
+          </div>           <div class="card-footer">
+            <div class="score-indicator">               <div class="score-bar" style="width: 100%"></div>
+            </div>             <span class="group-score">12/12</span>
+          </div>         </div>
+         <div class="question-card" id="group11">
+          <div class="card-header">             <h2>問題11</h2>
+            <div class="header-controls">               <div class="total-input">
+                <span class="total-label">题数：</span>                 <div class="number-control">
+                  <input type="number" id="total11" value="2" min="0" max="10" />                 </div>
+                <span class="points-badge">3分/题</span>               </div>
+            </div>           </div>
+          <div class="card-body">             <div class="timer-container">
+              <div class="timer-display">                 <i class="fas fa-clock"></i>
+                <span class="timer" data-group="11">00:00</span>               </div>
+              <div class="timer-controls">                 <button class="timer-btn" data-group="11">
+                  <i class="fas fa-play"></i>                 </button>
+                <button class="timer-reset-btn" data-group="11" title="重置计时器">                   <i class="fas fa-undo"></i>
+                </button>               </div>
+            </div>             <div class="slider-group">
+              <label>答对题数: <span class="correct-display">2</span></label>               <div class="slider-container">
+                <input type="range" class="correct-slider" min="0" max="2" value="2" data-group="11" />                 <div class="input-fallback">
+                  <button class="decrement-btn" data-for="correct11"><i class="fas fa-minus"></i></button>                   <input type="number" id="correct11" value="2" min="0" max="2" />
+                  <button class="increment-btn" data-for="correct11"><i class="fas fa-plus"></i></button>                 </div>
+              </div>             </div>
+          </div>           <div class="card-footer">
+            <div class="score-indicator">               <div class="score-bar" style="width: 100%"></div>
+            </div>             <span class="group-score">6/6</span>
+          </div>         </div>
+         <div class="question-card" id="group12">
+          <div class="card-header">             <h2>問題12</h2>
+            <div class="header-controls">               <div class="total-input">
+                <span class="total-label">题数：</span>                 <div class="number-control">
+                  <input type="number" id="total12" value="4" min="0" max="10" />                 </div>
+                <span class="points-badge">3分/题</span>               </div>
+            </div>           </div>
+          <div class="card-body">             <div class="timer-container">
+              <div class="timer-display">                 <i class="fas fa-clock"></i>
+                <span class="timer" data-group="12">00:00</span>               </div>
+              <div class="timer-controls">                 <button class="timer-btn" data-group="12">
+                  <i class="fas fa-play"></i>                 </button>
+                <button class="timer-reset-btn" data-group="12" title="重置计时器">                   <i class="fas fa-undo"></i>
+                </button>               </div>
+            </div>             <div class="slider-group">
+              <label>答对题数: <span class="correct-display">4</span></label>               <div class="slider-container">
+                <input type="range" class="correct-slider" min="0" max="4" value="4" data-group="12" />                 <div class="input-fallback">
+                  <button class="decrement-btn" data-for="correct12"><i class="fas fa-minus"></i></button>                   <input type="number" id="correct12" value="4" min="0" max="4" />
+                  <button class="increment-btn" data-for="correct12"><i class="fas fa-plus"></i></button>                 </div>
+              </div>             </div>
+          </div>           <div class="card-footer">
+            <div class="score-indicator">               <div class="score-bar" style="width: 100%"></div>
+            </div>             <span class="group-score">12/12</span>
+          </div>         </div>
+         <div class="question-card" id="group13">
+          <div class="card-header">             <h2>問題13</h2>
+            <div class="header-controls">               <div class="total-input">
+                <span class="total-label">题数：</span>                 <div class="number-control">
+                  <input type="number" id="total13" value="2" min="0" max="10" />                 </div>
+                <span class="points-badge">2分/题</span>               </div>
+            </div>           </div>
+          <div class="card-body">             <div class="timer-container">
+              <div class="timer-display">                 <i class="fas fa-clock"></i>
+                <span class="timer" data-group="13">00:00</span>               </div>
+              <div class="timer-controls">                 <button class="timer-btn" data-group="13">
+                  <i class="fas fa-play"></i>                 </button>
+                <button class="timer-reset-btn" data-group="13" title="重置计时器">                   <i class="fas fa-undo"></i>
+                </button>               </div>
+            </div>             <div class="slider-group">
+              <label>答对题数: <span class="correct-display">2</span></label>               <div class="slider-container">
+                <input type="range" class="correct-slider" min="0" max="2" value="2" data-group="13" />                 <div class="input-fallback">
+                  <button class="decrement-btn" data-for="correct13"><i class="fas fa-minus"></i></button>                   <input type="number" id="correct13" value="2" min="0" max="2" />
+                  <button class="increment-btn" data-for="correct13"><i class="fas fa-plus"></i></button>                 </div>
+              </div>             </div>
+          </div>           <div class="card-footer">
+            <div class="score-indicator">               <div class="score-bar" style="width: 100%"></div>
+            </div>             <span class="group-score">4/4</span>
+          </div>         </div>
       </div>
-
-      <div class="result-container">
-        <button id="calculateBtn">计算总分</button>
-        <div class="overall-progress">
-          <div class="progress-bar">
-            <div id="total-progress-bar" style="width: 100%"></div>
-          </div>
-          <div class="progress-text">总得分率: <span id="percentage">100%</span></div>
-        </div>
-      </div>
-    </div>
-
-    <script src="config.js"></script>
-    <script src="scoring.js"></script>
-    <script src="state.js"></script>
-    <script src="timers.js"></script>
-    <script src="script.js"></script>
-  </body>
-</html>
+      <div class="result-container">         <button id="calculateBtn">计算总分</button>
+        <div class="overall-progress">           <div class="progress-bar">
+            <div id="total-progress-bar" style="width: 100%"></div>           </div>
+          <div class="progress-text">总得分率: <span id="percentage">100%</span></div>         </div>
+      </div>     </div>
+     <script src="config.js"></script>
+    <script src="scoring.js"></script>     <script src="state.js"></script>
+    <script src="timers.js"></script>     <script src="script.js"></script>
+  </body> </html>

@@ -60,4 +60,16 @@ test('页面按脚本顺序加载，并同步输入、滑块、分数和缓存',
   assert.equal(element('correct8').value, 5);
   assert.equal(element('#group8 .group-score').textContent, '10/30');
   assert.deepEqual(JSON.parse(saved)['8'], { total: 15, correct: 5 });
+  document.ready();
+  assert.equal(element('total8').value, 15);
+  assert.equal(element('correct8').value, 5);
+  assert.equal(element('correct9').value, 2);
+  element('total8').value = '-5';
+  element('total8').change();
+  assert.equal(element('total8').value, 0);
+  assert.equal(element('correct8').value, 0);
+  element('total8').value = '2.5';
+  element('total8').change();
+  assert.equal(element('total8').value, 0);
+  assert.deepEqual(JSON.parse(saved)['8'], { total: 0, correct: 0 });
 });

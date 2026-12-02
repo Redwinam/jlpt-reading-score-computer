@@ -36,6 +36,7 @@
 .
 ├── index.html       # HTML 结构文件
 ├── style.css        # CSS 样式文件
+├── style-2.css～style-4.css # 其余页面样式，按顺序加载
 ├── config.js        # 题型和计分配置
 ├── scoring.js       # 计分纯函数
 ├── state.js         # 本地缓存
